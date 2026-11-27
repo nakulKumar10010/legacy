@@ -1,0 +1,393 @@
+---
+// src/pages/shop.astro – Full shop page with filters, sorting & search
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { products, getAllColors, getAllFabrics, getAllOccasions } from '../data/products';
+import { siteConfig } from '../data/siteConfig';
+
+const allColors = getAllColors();
+const allFabrics = getAllFabrics();
+const allOccasions = getAllOccasions();
+const totalProducts = products.length;
+---
+
+<BaseLayout
+  title={`Shop All Products – ${siteConfig.brandName}`}
+  description="Browse our complete collection of authentic Indian ethnic wear. Rajasthani Piliya Sarees, Haryanvi Lugadi, Traditional Lehengas and Rajasthani Sarees."
+>
+
+  <!-- Page Header -->
+  <div class="bg-brand-dark text-ivory py-10 md:py-14">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shop All' }]} />
+      <h1 class="font-serif font-semibold text-3xl md:text-4xl text-ivory mt-2">Shop All Products</h1>
+      <p class="text-ivory/70 mt-2 text-sm md:text-base">
+        Authentic Indian ethnic wear — {totalProducts} products across {4} collections
+      </p>
+    </div>
+  </div>
+
+  <div class="bg-ivory min-h-screen">
+    <div class="container py-8">
+      <div class="lg:grid lg:grid-cols-[260px_1fr] gap-8">
+
+        <!-- Filter Sidebar -->
+        <aside class="mb-6 lg:mb-0" id="filter-sidebar" aria-label="Product filters">
+          <!-- Mobile Filter Toggle -->
+          <button
+            id="filter-toggle"
+            class="lg:hidden w-full flex items-center justify-between p-4 bg-white border border-ivory-300 rounded-sm mb-4 font-medium text-sm"
+            aria-expanded="false"
+            aria-controls="filter-panel"
+          >
+            <span class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filters
+            </span>
+            <span id="active-filter-count" class="hidden badge bg-brand text-ivory text-xs">0</span>
+            <svg id="filter-toggle-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div id="filter-panel" class="hidden lg:block space-y-5">
+            <div class="bg-white rounded-sm border border-ivory-300 p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-semibold text-sm text-charcoal-700">Filters</h2>
+                <button id="clear-all-filters" class="text-xs text-brand hover:underline hidden">Clear All</button>
+              </div>
+
+              <!-- Search within filters -->
+              <div class="mb-5">
+                <label for="shop-search" class="form-label">Search</label>
+                <div class="relative">
+                  <input
+                    type="search"
+                    id="shop-search"
+                    placeholder="Search products..."
+                    class="form-input pr-9"
+                    aria-label="Search products"
+                  />
+                  <svg class="absolute right-3 top-1/2 -translate-y-1/2 text-charcoal-400 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </div>
+              </div>
+
+              <!-- Category Filter -->
+              <div class="mb-5">
+                <h3 class="font-semibold text-sm text-charcoal-700 mb-3">Category</h3>
+                <div class="space-y-2">
+                  {[
+                    { id: 'all', label: 'All Products' },
+                    { id: 'piliya-saree', label: 'Piliya Saree' },
+                    { id: 'haryanvi-lugadi', label: 'Haryanvi Lugadi' },
+                    { id: 'lehenga', label: 'Lehengas' },
+                    { id: 'rajasthani-saree', label: 'Rajasthani Sarees' },
+                  ].map(cat => (
+                    <label class="flex items-center gap-2.5 cursor-pointer group">
+                      <input
+                        type="radio"
+                        name="category"
+                        value={cat.id}
+                        checked={cat.id === 'all'}
+                        class="accent-brand"
+                        data-filter="category"
+                        aria-label={`Filter by ${cat.label}`}
+                      />
+                      <span class="text-sm text-charcoal-700 group-hover:text-brand transition-colors">{cat.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Price Range -->
+              <div class="mb-5">
+                <h3 class="font-semibold text-sm text-charcoal-700 mb-3">Price Range</h3>
+                <div class="flex gap-2 items-center">
+                  <input type="number" id="price-min" placeholder="Min" class="form-input text-xs py-2 px-3" min="0" data-filter="minPrice" aria-label="Minimum price" />
+                  <span class="text-charcoal-400 text-sm flex-shrink-0">–</span>
+                  <input type="number" id="price-max" placeholder="Max" class="form-input text-xs py-2 px-3" min="0" data-filter="maxPrice" aria-label="Maximum price" />
+                </div>
+              </div>
+
+              <!-- Fabric Filter -->
+              <div class="mb-5">
+                <h3 class="font-semibold text-sm text-charcoal-700 mb-3">Fabric</h3>
+                <div class="space-y-2 max-h-40 overflow-y-auto scrollbar-hide">
+                  {allFabrics.map(fabric => (
+                    <label class="flex items-center gap-2.5 cursor-pointer group">
+                      <input type="checkbox" value={fabric} class="accent-brand" data-filter="fabric" aria-label={`Filter by ${fabric}`} />
+                      <span class="text-sm text-charcoal-700 group-hover:text-brand transition-colors">{fabric}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Occasion Filter -->
+              <div class="mb-5">
+                <h3 class="font-semibold text-sm text-charcoal-700 mb-3">Occasion</h3>
+                <div class="space-y-2">
+                  {allOccasions.map(occ => (
+                    <label class="flex items-center gap-2.5 cursor-pointer group">
+                      <input type="checkbox" value={occ} class="accent-brand" data-filter="occasion" aria-label={`Filter by ${occ}`} />
+                      <span class="text-sm text-charcoal-700 group-hover:text-brand transition-colors capitalize">
+                        {occ.replace(/-/g, ' ')}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Availability -->
+              <div>
+                <label class="flex items-center gap-2.5 cursor-pointer group">
+                  <input type="checkbox" id="in-stock-only" class="accent-brand" data-filter="inStock" aria-label="In stock only" />
+                  <span class="text-sm font-medium text-charcoal-700 group-hover:text-brand transition-colors">In Stock Only</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Products Main -->
+        <div>
+          <!-- Toolbar -->
+          <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between mb-6">
+            <div>
+              <p id="product-count" class="text-sm font-medium text-charcoal-700" aria-live="polite" aria-atomic="true">
+                Showing <span id="count-shown">{totalProducts}</span> products
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <!-- Sort -->
+              <select
+                id="sort-select"
+                class="form-select text-sm py-2 w-auto pr-8"
+                aria-label="Sort products by"
+                data-filter="sort"
+              >
+                <option value="popular">Most Popular</option>
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="product-grid" class="product-grid" aria-label="Products">
+            {products.map((product, i) => (
+              <div data-product={JSON.stringify({
+                id: product.id,
+                slug: product.slug,
+                name: product.name,
+                category: product.category,
+                price: product.price,
+                originalPrice: product.originalPrice,
+                thumbnail: product.thumbnail,
+                fabric: product.fabric,
+                colors: product.colors,
+                occasions: product.occasions,
+                stock: product.stock,
+                isFeatured: product.isFeatured,
+                isBestseller: product.isBestseller,
+                isNew: product.isNew,
+                popularityScore: product.popularityScore,
+                createdAt: product.createdAt,
+                variations: product.variations?.map(v => ({ id: v.id, label: v.label, color: v.color, colorName: v.colorName })),
+                sku: product.sku,
+                shortDescription: product.shortDescription,
+              })}>
+                <ProductCard product={product} eager={i < 4} />
+              </div>
+            ))}
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden py-20 text-center">
+            <div class="text-5xl mb-4" aria-hidden="true">🔍</div>
+            <h3 class="font-serif text-xl text-charcoal-700 mb-2">No products found</h3>
+            <p class="text-sm text-charcoal-500 mb-6">Try adjusting your filters or search term.</p>
+            <button id="reset-filters" class="btn-secondary px-6 py-2.5 text-sm">Clear All Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // ── State ────────────────────────────────────────────────
+  interface ProductData {
+    id: string; slug: string; name: string; category: string; price: number;
+    originalPrice?: number; thumbnail: string; fabric: string; colors: string[];
+    occasions: string[]; stock: number; isFeatured: boolean; isBestseller: boolean;
+    isNew?: boolean; popularityScore: number; createdAt: string;
+    variations?: Array<{ id: string; label: string; color?: string; colorName?: string }>;
+    sku: string; shortDescription: string;
+  }
+
+  let allProducts: Array<{ el: HTMLElement; data: ProductData }> = [];
+  let filters = {
+    search: '', category: 'all', minPrice: 0, maxPrice: Infinity,
+    fabrics: [] as string[], occasions: [] as string[], inStock: false, sort: 'popular',
+  };
+
+  // ── Init ─────────────────────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrappers = document.querySelectorAll<HTMLElement>('[data-product]');
+    wrappers.forEach(el => {
+      try {
+        const data = JSON.parse(el.dataset.product || '{}') as ProductData;
+        allProducts.push({ el, data });
+      } catch {}
+    });
+
+    // Check URL for search param
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchParam = urlParams.get('search') || '';
+    if (searchParam) {
+      const searchEl = document.getElementById('shop-search') as HTMLInputElement;
+      if (searchEl) { searchEl.value = searchParam; filters.search = searchParam.toLowerCase(); }
+    }
+
+    bindEvents();
+    applyFilters();
+  });
+
+  // ── Bind Events ──────────────────────────────────────────
+  function bindEvents() {
+    // Search
+    document.getElementById('shop-search')?.addEventListener('input', e => {
+      filters.search = (e.target as HTMLInputElement).value.toLowerCase();
+      debounce(applyFilters, 250)();
+    });
+
+    // Category radios
+    document.querySelectorAll<HTMLInputElement>('[data-filter="category"]').forEach(el => {
+      el.addEventListener('change', () => { filters.category = el.value; applyFilters(); });
+    });
+
+    // Price
+    document.getElementById('price-min')?.addEventListener('input', e => {
+      const v = parseFloat((e.target as HTMLInputElement).value);
+      filters.minPrice = isNaN(v) ? 0 : v;
+      debounce(applyFilters, 400)();
+    });
+    document.getElementById('price-max')?.addEventListener('input', e => {
+      const v = parseFloat((e.target as HTMLInputElement).value);
+      filters.maxPrice = isNaN(v) ? Infinity : v;
+      debounce(applyFilters, 400)();
+    });
+
+    // Fabric checkboxes
+    document.querySelectorAll<HTMLInputElement>('[data-filter="fabric"]').forEach(el => {
+      el.addEventListener('change', () => {
+        if (el.checked) { filters.fabrics.push(el.value); }
+        else { filters.fabrics = filters.fabrics.filter(f => f !== el.value); }
+        applyFilters();
+      });
+    });
+
+    // Occasion checkboxes
+    document.querySelectorAll<HTMLInputElement>('[data-filter="occasion"]').forEach(el => {
+      el.addEventListener('change', () => {
+        if (el.checked) { filters.occasions.push(el.value); }
+        else { filters.occasions = filters.occasions.filter(o => o !== el.value); }
+        applyFilters();
+      });
+    });
+
+    // In stock
+    document.getElementById('in-stock-only')?.addEventListener('change', e => {
+      filters.inStock = (e.target as HTMLInputElement).checked;
+      applyFilters();
+    });
+
+    // Sort
+    document.getElementById('sort-select')?.addEventListener('change', e => {
+      filters.sort = (e.target as HTMLSelectElement).value;
+      applyFilters();
+    });
+
+    // Clear all
+    document.getElementById('clear-all-filters')?.addEventListener('click', resetFilters);
+    document.getElementById('reset-filters')?.addEventListener('click', resetFilters);
+
+    // Mobile filter toggle
+    const toggle = document.getElementById('filter-toggle');
+    const panel = document.getElementById('filter-panel');
+    const icon = document.getElementById('filter-toggle-icon');
+    toggle?.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      panel?.classList.toggle('hidden', expanded);
+      icon?.classList.toggle('rotate-180', !expanded);
+    });
+  }
+
+  function resetFilters() {
+    filters = { search: '', category: 'all', minPrice: 0, maxPrice: Infinity, fabrics: [], occasions: [], inStock: false, sort: 'popular' };
+    // Reset UI
+    (document.getElementById('shop-search') as HTMLInputElement).value = '';
+    (document.getElementById('price-min') as HTMLInputElement).value = '';
+    (document.getElementById('price-max') as HTMLInputElement).value = '';
+    (document.getElementById('in-stock-only') as HTMLInputElement).checked = false;
+    document.querySelectorAll<HTMLInputElement>('[data-filter="category"]').forEach(el => { el.checked = el.value === 'all'; });
+    document.querySelectorAll<HTMLInputElement>('[data-filter="fabric"], [data-filter="occasion"]').forEach(el => { el.checked = false; });
+    (document.getElementById('sort-select') as HTMLSelectElement).value = 'popular';
+    applyFilters();
+  }
+
+  // ── Filter & Sort ────────────────────────────────────────
+  function applyFilters() {
+    let visible = allProducts.filter(({ data }) => {
+      if (filters.search && !data.name.toLowerCase().includes(filters.search) &&
+          !data.category.includes(filters.search) && !data.sku.toLowerCase().includes(filters.search) &&
+          !data.colors.some(c => c.toLowerCase().includes(filters.search)) &&
+          !data.fabric.toLowerCase().includes(filters.search) &&
+          !data.shortDescription.toLowerCase().includes(filters.search)) return false;
+      if (filters.category !== 'all' && data.category !== filters.category) return false;
+      if (data.price < filters.minPrice) return false;
+      if (data.price > filters.maxPrice) return false;
+      if (filters.fabrics.length && !filters.fabrics.some(f => f.toLowerCase() === data.fabric.toLowerCase())) return false;
+      if (filters.occasions.length && !filters.occasions.some(o => data.occasions.includes(o))) return false;
+      if (filters.inStock && data.stock <= 0) return false;
+      return true;
+    });
+
+    // Sort
+    switch (filters.sort) {
+      case 'price-asc': visible.sort((a, b) => a.data.price - b.data.price); break;
+      case 'price-desc': visible.sort((a, b) => b.data.price - a.data.price); break;
+      case 'newest': visible.sort((a, b) => new Date(b.data.createdAt).getTime() - new Date(a.data.createdAt).getTime()); break;
+      case 'popular': visible.sort((a, b) => b.data.popularityScore - a.data.popularityScore); break;
+      case 'featured': visible.sort((a, b) => (b.data.isFeatured ? 1 : 0) - (a.data.isFeatured ? 1 : 0)); break;
+    }
+
+    // Show/hide
+    const grid = document.getElementById('product-grid')!;
+    const empty = document.getElementById('empty-state')!;
+    const countEl = document.getElementById('count-shown')!;
+
+    allProducts.forEach(({ el }) => { el.style.display = 'none'; });
+    visible.forEach(({ el }) => { el.style.display = ''; });
+
+    // Reorder DOM
+    visible.forEach(({ el }) => grid.appendChild(el));
+
+    countEl.textContent = String(visible.length);
+    empty.classList.toggle('hidden', visible.length > 0);
+    grid.classList.toggle('hidden', visible.length === 0);
+
+    // Update clear button
+    const hasFilters = filters.search || filters.category !== 'all' || filters.fabrics.length || filters.occasions.length || filters.inStock || filters.minPrice > 0 || filters.maxPrice < Infinity;
+    document.getElementById('clear-all-filters')?.classList.toggle('hidden', !hasFilters);
+  }
+
+  // Debounce
+  let debounceTimer: ReturnType<typeof setTimeout>;
+  function debounce(fn: () => void, delay: number) {
+    return () => { clearTimeout(debounceTimer); debounceTimer = setTimeout(fn, delay); };
+  }
+</script>

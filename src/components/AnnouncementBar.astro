@@ -1,0 +1,24 @@
+---
+// AnnouncementBar.astro
+import { siteConfig } from '../data/siteConfig';
+---
+
+<div class="announcement-bar bg-brand text-ivory" role="complementary" aria-label="Announcements">
+  <div class="ticker-wrapper">
+    <div class="ticker-content text-xs md:text-sm font-sans font-medium tracking-wide">
+      {siteConfig.announcements.map(msg => (
+        <span class="px-8 inline-flex items-center gap-3">
+          {msg}
+          <span class="text-gold opacity-60">✦</span>
+        </span>
+      ))}
+      {/* Duplicate for seamless loop */}
+      {siteConfig.announcements.map(msg => (
+        <span class="px-8 inline-flex items-center gap-3">
+          {msg}
+          <span class="text-gold opacity-60">✦</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>

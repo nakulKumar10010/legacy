@@ -1,0 +1,105 @@
+---
+// src/pages/faq.astro – Frequently Asked Questions
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../data/siteConfig';
+
+const faqs = [
+  {
+    category: 'Ordering & WhatsApp Process',
+    questions: [
+      {
+        q: 'How do I place an order?',
+        a: 'Browse our collection, add items to your cart with your preferred color and size, and click "Proceed to Order Enquiry". Enter your name, mobile, and pincode to open WhatsApp with a pre-filled enquiry. We will confirm item availability, shipping charges, and payment options directly with you.'
+      },
+      {
+        q: 'Why does the website not take card or online payments directly?',
+        a: 'Traditional ethnic clothing involves authentic hand-block prints, manual dyeing, and limited artisanal batches. To ensure 100% accurate inventory and allow you to request custom blouse stitching or color preferences, the business owner personally validates every order on WhatsApp before any payment is taken.'
+      },
+      {
+        q: 'Is my cart saved if I close the browser?',
+        a: 'Yes, your cart and wishlist are securely preserved in your browser’s local storage. You can return anytime to review or enquire about your items.'
+      }
+    ]
+  },
+  {
+    category: 'Products & Craftsmanship',
+    questions: [
+      {
+        q: 'What is a Rajasthani Piliya Saree?',
+        a: 'Piliya is an auspicious, traditional yellow saree from Rajasthan, traditionally hand-block printed or tie-dyed, worn during Haldi ceremonies, childbirth celebrations (Kuwa Pujan), and religious rituals.'
+      },
+      {
+        q: 'What is a Haryanvi Lugadi?',
+        a: 'Lugadi (also called Odhni or Chunri) is the traditional drape of Haryana. It features bright red, maroon, and green colors, often adorned with mirror work, gota lace, and folk embroidery.'
+      },
+      {
+        q: 'Do the sarees include a blouse piece?',
+        a: 'Most of our sarees include an unstitched 0.8-metre matching blouse piece. The product details page specifies whether a blouse piece is included.'
+      }
+    ]
+  },
+  {
+    category: 'Shipping & Delivery',
+    questions: [
+      {
+        q: 'Do you deliver across India?',
+        a: 'Yes, we provide reliable pan-India shipping to all serviceable postal pincodes via trusted courier partners.'
+      },
+      {
+        q: 'How long does delivery take?',
+        a: 'Standard delivery typically takes 5–10 business days after dispatch depending on your location. Urgent festival dispatches can be coordinated via WhatsApp.'
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`Frequently Asked Questions – ${siteConfig.brandName}`}
+  description="Answers to common questions regarding ordering traditional ethnic clothing, WhatsApp enquiries, sizing, and shipping."
+>
+  <div class="bg-brand-dark text-ivory py-12 md:py-16">
+    <div class="container text-center max-w-2xl">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
+      <h1 class="font-serif font-bold text-3xl md:text-5xl text-ivory mb-4">Frequently Asked Questions</h1>
+      <p class="text-ivory/80 text-sm md:text-base leading-relaxed">
+        Everything you need to know about our products, ordering process, and shipping.
+      </p>
+    </div>
+  </div>
+
+  <section class="section bg-ivory">
+    <div class="container max-w-3xl space-y-10">
+      {faqs.map(group => (
+        <div class="bg-white p-6 md:p-8 rounded-sm shadow-card border border-ivory-300">
+          <h2 class="font-serif font-bold text-xl text-brand mb-6 pb-2 border-b border-ivory-300">
+            {group.category}
+          </h2>
+          <div class="space-y-6">
+            {group.questions.map(item => (
+              <div>
+                <h3 class="font-medium text-base text-charcoal-700 mb-2 flex items-start gap-2">
+                  <span class="text-accent font-bold">Q.</span>
+                  <span>{item.q}</span>
+                </h3>
+                <p class="text-sm text-charcoal-600 leading-relaxed pl-6">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <!-- Still have questions? -->
+      <div class="bg-ivory-100 p-6 rounded-sm border border-ivory-300 text-center">
+        <h3 class="font-serif text-lg text-charcoal-700 mb-2">Still have questions?</h3>
+        <p class="text-xs text-charcoal-500 mb-4">We are available on WhatsApp to answer any query directly.</p>
+        <a href={`https://wa.me/${siteConfig.whatsappNumber}`} class="btn-whatsapp text-xs px-6 py-2.5">
+          Ask us on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

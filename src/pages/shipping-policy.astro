@@ -1,0 +1,59 @@
+---
+// src/pages/shipping-policy.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title={`Shipping Policy – ${siteConfig.brandName}`}
+  description={`Delivery and shipping policy for ${siteConfig.brandName} Indian ethnic wear.`}
+>
+  <div class="bg-brand-dark text-ivory py-10 md:py-14">
+    <div class="container text-center max-w-2xl">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Shipping Policy' }]} />
+      <h1 class="font-serif font-bold text-3xl md:text-4xl text-ivory mt-2">Shipping & Delivery Policy</h1>
+    </div>
+  </div>
+
+  <section class="section bg-ivory">
+    <div class="container max-w-3xl">
+      <div class="bg-white p-8 md:p-10 rounded-sm shadow-card border border-ivory-300 space-y-6 text-sm text-charcoal-700 leading-relaxed">
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">1. Order Confirmation & Processing</h2>
+          <p>
+            Orders are placed via WhatsApp enquiry. Once you submit your enquiry, our team confirms item availability, fabric inspection, and calculates exact shipping charges based on your delivery pincode. Order processing takes 1–3 business days.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">2. Pan-India Delivery Timeline</h2>
+          <p>
+            We deliver to serviceable PIN codes across India via reputable domestic courier partners. Standard delivery takes approximately <strong>5–10 business days</strong> after dispatch. Remote locations or regional festivals may experience slight delays.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">3. Shipping Charges</h2>
+          <p>
+            Shipping costs depend on the delivery destination, weight of the parcel, and courier carrier. We provide completely transparent shipping rates on WhatsApp before you finalize payment. Orders over ₹{siteConfig.freeShippingAbove} may qualify for subsidized or free shipping as communicated during order confirmation.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">4. Tracking Your Order</h2>
+          <p>
+            Once your package is handed over to the courier service, we will share the tracking number and courier tracking link directly with you on WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">5. Damaged or Tampered Parcels</h2>
+          <p>
+            If the outer parcel appears heavily damaged or opened upon delivery, please take clear photos or an unboxing video and notify us on WhatsApp (+{siteConfig.whatsappNumber}) within 24 hours of receipt.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

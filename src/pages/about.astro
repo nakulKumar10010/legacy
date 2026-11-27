@@ -1,0 +1,87 @@
+---
+// src/pages/about.astro – Brand story and heritage
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title={`About Us – Our Heritage & Tradition | ${siteConfig.brandName}`}
+  description={`Learn about ${siteConfig.brandName}'s commitment to preserving and celebrating authentic Rajasthani and Haryanvi traditional ethnic clothing.`}
+>
+  <!-- Header -->
+  <div class="bg-brand-dark text-ivory py-12 md:py-16">
+    <div class="container text-center max-w-3xl">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
+      <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-2 block">Our Heritage</span>
+      <h1 class="font-serif font-bold text-3xl md:text-5xl text-ivory mb-4">Tradition Woven Into Every Thread</h1>
+      <p class="text-ivory/80 text-sm md:text-base leading-relaxed">
+        Preserving and sharing the authentic textile art and regional attire of Rajasthan and Haryana.
+      </p>
+    </div>
+  </div>
+
+  <section class="section bg-ivory">
+    <div class="container max-w-4xl">
+      
+      <!-- Editorial Intro -->
+      <div class="bg-white p-8 md:p-12 rounded-sm shadow-card border border-ivory-300 mb-12">
+        <h2 class="font-serif text-2xl md:text-3xl text-brand mb-6 text-center">Rooted in Cultural Pride</h2>
+        <div class="w-16 h-0.5 bg-accent mx-auto mb-8"></div>
+        <div class="space-y-4 text-charcoal-700 leading-relaxed text-sm md:text-base">
+          <p>
+            {siteConfig.brandName} was established out of a deep reverence for Northern India's regional dress cultures. India's textile traditions are not merely historical artifacts—they are vibrant, living identities worn with immense pride across villages, towns, and celebratory gatherings.
+          </p>
+          <p>
+            From the sun-soaked mustard yellow of Rajasthani Piliya sarees to the striking red borders and mirror-adorned drapes of the Haryanvi Lugadi, regional garments reflect our ancestral roots, seasonal festivals, and time-honoured craftsmanship.
+          </p>
+          <div class="p-4 bg-ivory-100 rounded-sm border-l-4 border-accent text-xs text-charcoal-600 mt-6">
+            <strong>Transparency Note:</strong> As a growing ethnic wear venture in its initial stage, our collections are carefully curated from traditional regional textile clusters. We do not invent unverified historical tales; our mission is simply to deliver authentic, high-quality traditional attire directly to families across India.
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Pillars -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white p-6 rounded-sm shadow-card border border-ivory-300 text-center">
+          <div class="text-4xl mb-4">🪡</div>
+          <h3 class="font-serif font-semibold text-lg text-brand mb-2">Authentic Regional Drapes</h3>
+          <p class="text-xs text-charcoal-500 leading-relaxed">
+            True to authentic regional aesthetics—no diluted or westernised imitations of culturally significant clothing.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-sm shadow-card border border-ivory-300 text-center">
+          <div class="text-4xl mb-4">💬</div>
+          <h3 class="font-serif font-semibold text-lg text-brand mb-2">Personalised Care</h3>
+          <p class="text-xs text-charcoal-500 leading-relaxed">
+            Direct owner consultation via WhatsApp on sizes, fabric drape, blouse options, and festival delivery deadlines.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-sm shadow-card border border-ivory-300 text-center">
+          <div class="text-4xl mb-4">🌿</div>
+          <h3 class="font-serif font-semibold text-lg text-brand mb-2">Honest Craftsmanship</h3>
+          <p class="text-xs text-charcoal-500 leading-relaxed">
+            Natural dyes, genuine Kota Doria, Bandhani, Bagru block prints, and traditional gota-patti accents.
+          </p>
+        </div>
+      </div>
+
+      <!-- WhatsApp Callout -->
+      <div class="bg-brand text-ivory p-8 rounded-sm text-center">
+        <h3 class="font-serif text-2xl mb-2">Connect Directly With Us</h3>
+        <p class="text-sm text-ivory/80 mb-6 max-w-lg mx-auto">
+          Have questions about an upcoming wedding, ceremony, or custom size request? We are happy to chat personally.
+        </p>
+        <a
+          href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hi! I read about your story and would love to learn more about your collections.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp text-sm px-6 py-3"
+        >
+          Message on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,299 @@
+---
+// src/pages/index.astro – Homepage
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { categories } from '../data/categories';
+import { getFeaturedProducts, getBestsellerProducts } from '../data/products';
+import { siteConfig } from '../data/siteConfig';
+
+const featuredProducts = getFeaturedProducts().slice(0, 8);
+const bestsellerProducts = getBestsellerProducts().slice(0, 4);
+---
+
+<BaseLayout
+  title={siteConfig.defaultMetaTitle}
+  description={siteConfig.defaultMetaDescription}
+>
+
+  <!-- Hero -->
+  <Hero />
+
+  <!-- Shop by Collection -->
+  <section id="collections" class="section bg-ivory">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3 block">Our Collections</span>
+        <h2 class="section-title">Shop by Collection</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle max-w-2xl mx-auto">
+          Explore our curated collections celebrating the rich textile traditions of Rajasthan and Haryana.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        {categories.map(category => (
+          <CategoryCard
+            id={category.id}
+            name={category.name}
+            shortDescription={category.shortDescription}
+            image={category.image}
+            href={category.pageUrl}
+            color={category.color}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3 block">Handpicked for You</span>
+        <h2 class="section-title">Featured Products</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle max-w-2xl mx-auto">
+          Discover our finest traditional garments, each telling a story of heritage and craftsmanship.
+        </p>
+      </div>
+
+      <div class="product-grid">
+        {featuredProducts.map((product, i) => (
+          <ProductCard product={product} eager={i < 4} />
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/shop" class="btn-secondary px-10 py-3.5 text-base">
+          View All Products
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story / Our Heritage -->
+  <section class="section bg-brand-dark text-ivory relative overflow-hidden">
+    <!-- Pattern overlay -->
+    <div class="absolute inset-0 opacity-5"
+      style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C49A0F' fill-opacity='1'%3E%3Cpath d='M20 20 L24 16 L20 12 L16 16 Z'/%3E%3C/g%3E%3C/svg%3E&quot;);">
+    </div>
+
+    <div class="container relative">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Image placeholder -->
+        <div class="relative">
+          <div class="aspect-square md:aspect-[4/5] bg-brand/40 rounded-sm overflow-hidden border border-accent/20">
+            <img
+              src="/images/banners/heritage-section.jpg"
+              alt="Traditional Indian ethnic wear – our heritage"
+              class="w-full h-full object-cover opacity-80"
+              loading="lazy"
+              onerror="this.style.display='none'; this.onerror=null;"
+            />
+            <!-- Placeholder content if no image -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center p-8">
+                <div class="text-6xl mb-4" aria-hidden="true">🌸</div>
+                <p class="text-ivory/60 text-sm">[Heritage Photography Placeholder]</p>
+              </div>
+            </div>
+          </div>
+          <!-- Gold accent frame -->
+          <div class="absolute -bottom-4 -right-4 w-full h-full border border-accent/30 rounded-sm -z-10"></div>
+        </div>
+
+        <!-- Text Content -->
+        <div>
+          <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-4 block">Our Heritage</span>
+          <h2 class="font-serif font-semibold text-3xl md:text-4xl text-ivory mb-6 leading-tight">
+            Where Tradition Meets<br/>
+            <em class="not-italic text-accent">Timeless Elegance</em>
+          </h2>
+          <div class="w-16 h-0.5 bg-accent/60 mb-6"></div>
+
+          <div class="space-y-4 text-ivory/80 text-sm md:text-base leading-relaxed">
+            <p>
+              India's regional textile traditions represent some of the world's most sophisticated and culturally rich crafts. The Piliya Sarees of Rajasthan, the Lugadis of Haryana—each garment carries within it the memory of generations of skilled artisans, vibrant festivals, and deeply held cultural values.
+            </p>
+            <p>
+              At {siteConfig.brandName}, we are dedicated to bringing these authentic traditional garments closer to those who appreciate and celebrate India's living cultural heritage. Each piece in our collection is chosen for its authenticity, quality, and faithfulness to traditional techniques.
+            </p>
+            <p class="text-ivory/60 text-xs italic">
+              Note: We are in the initial stage of our journey. Our collections and artisan partnerships will be communicated transparently as we grow.
+            </p>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href="/about" class="btn border border-ivory/30 text-ivory hover:bg-ivory/10 px-6 py-3">
+              Our Story
+            </a>
+            <a href="/shop" class="btn-accent px-6 py-3">
+              Shop Collections
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bestsellers -->
+  {bestsellerProducts.length > 0 && (
+    <section class="section bg-ivory">
+      <div class="container">
+        <div class="text-center mb-12">
+          <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3 block">Most Loved</span>
+          <h2 class="section-title">Bestselling Pieces</h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle max-w-xl mx-auto">
+            Garments that our customers keep coming back for—timeless, authentic, and truly beautiful.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          {bestsellerProducts.map(product => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Why Choose Us -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3 block">Why Us</span>
+        <h2 class="section-title">Why Choose {siteConfig.brandName}</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        {[
+          {
+            icon: '🎨',
+            title: 'Authentic Collections',
+            description: 'Genuine Rajasthani and Haryanvi traditional garments, carefully curated for authenticity.',
+          },
+          {
+            icon: '🤝',
+            title: 'Personal Assistance',
+            description: 'Direct WhatsApp support from the business owner for enquiries, sizing, and customisation.',
+          },
+          {
+            icon: '📦',
+            title: 'Pan-India Delivery',
+            description: 'Safe, careful packaging and reliable delivery across India.',
+          },
+          {
+            icon: '💬',
+            title: 'WhatsApp Ordering',
+            description: 'Simple and transparent ordering process via WhatsApp — no complex checkout required.',
+          },
+        ].map(item => (
+          <div class="text-center p-6 rounded-sm border border-ivory-300 hover:border-accent/40 hover:shadow-card transition-all duration-300 group">
+            <div class="text-4xl mb-4" aria-hidden="true">{item.icon}</div>
+            <h3 class="font-serif font-semibold text-brand text-lg mb-2">{item.title}</h3>
+            <p class="text-sm text-charcoal-500 leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Placeholder -->
+  <section class="section bg-ivory-100 border-t border-ivory-300">
+    <div class="container">
+      <div class="text-center mb-10">
+        <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3 block">Testimonials</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle max-w-xl mx-auto">
+          We are growing our family. Genuine customer reviews will appear here as we build our community.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {[1, 2, 3].map(() => (
+          <div class="bg-white rounded-sm p-6 shadow-card border border-ivory-300 text-center">
+            <div class="w-12 h-12 bg-ivory-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-charcoal-400"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <div class="flex justify-center gap-1 mb-3" aria-label="5 out of 5 stars">
+              {Array(5).fill(null).map(() => (
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#C49A0F" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              ))}
+            </div>
+            <p class="text-sm text-charcoal-500 italic mb-3">Genuine customer review coming soon...</p>
+            <p class="text-xs font-semibold text-charcoal-700">— Happy Customer</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center text-xs text-charcoal-400 mt-6">
+        We do not publish fake or generated reviews. Real customer testimonials will be added as we grow.
+      </p>
+    </div>
+  </section>
+
+  <!-- Instagram / Social Gallery Placeholder -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="text-center mb-10">
+        <span class="text-accent text-xs font-semibold uppercase tracking-[0.2em] mb-3 block">Follow Us</span>
+        <h2 class="section-title">Our Gallery</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle max-w-xl mx-auto">
+          Follow us on Instagram for new arrivals, styling inspiration, and cultural stories.
+          <br/>
+          <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer"
+             class="text-brand font-semibold hover:text-brand-light mt-1 inline-block">
+            @vastravilas ↗
+          </a>
+        </p>
+      </div>
+
+      <!-- Gallery grid placeholder -->
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-2">
+        {Array(6).fill(null).map((_, i) => (
+          <div class="aspect-square bg-ivory-200 rounded-sm overflow-hidden relative group cursor-pointer">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-charcoal-400"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="absolute inset-0 bg-brand/0 group-hover:bg-brand/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-xs text-charcoal-400 mt-4">
+        Social media gallery — real photos will be added once Instagram integration is set up.
+      </p>
+    </div>
+  </section>
+
+  <!-- WhatsApp CTA Band -->
+  <section class="bg-[#25D366] py-10">
+    <div class="container text-center">
+      <h2 class="font-serif font-semibold text-white text-2xl md:text-3xl mb-3">
+        Have a Question? Chat with Us!
+      </h2>
+      <p class="text-white/90 mb-6 text-sm md:text-base">
+        Looking for a specific style, colour, or size? We're just a WhatsApp message away.
+      </p>
+      <a
+        href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent('Hi! I am interested in your ethnic wear collection.')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-white text-[#25D366] font-bold px-8 py-3.5 rounded-sm hover:shadow-lg transition-all duration-200 text-base"
+        aria-label="Contact us on WhatsApp"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

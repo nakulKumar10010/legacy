@@ -1,0 +1,50 @@
+---
+// CategoryCard.astro – Collection category card
+interface Props {
+  id: string;
+  name: string;
+  shortDescription: string;
+  image: string;
+  href: string;
+  color?: string;
+}
+const { id, name, shortDescription, image, href, color = '#6B1A1A' } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group relative block overflow-hidden rounded-sm shadow-card hover:shadow-hover transition-all duration-500 bg-ivory-200"
+  aria-label={`Browse ${name} collection`}
+>
+  <!-- Image -->
+  <div class="aspect-[4/5] overflow-hidden">
+    <img
+      src={image}
+      alt={`${name} collection`}
+      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      loading="lazy"
+      decoding="async"
+      width="400"
+      height="500"
+      onerror="this.src='/images/placeholder-collection.jpg'; this.onerror=null;"
+    />
+  </div>
+
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+
+  <!-- Content -->
+  <div class="absolute bottom-0 left-0 right-0 p-5 text-ivory">
+    <div class="w-10 h-0.5 mb-3 transition-all duration-300 group-hover:w-16" style={`background-color: ${color}`}></div>
+    <h3 class="font-serif font-semibold text-lg md:text-xl leading-tight mb-1.5 text-balance">
+      {name}
+    </h3>
+    <p class="text-sm text-ivory/80 leading-snug line-clamp-2 mb-4">
+      {shortDescription}
+    </p>
+    <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-ivory/90 group-hover:text-accent transition-colors duration-300">
+      Explore Collection
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform duration-300 group-hover:translate-x-1"><polyline points="9 18 15 12 9 6"/></svg>
+    </span>
+  </div>
+</a>

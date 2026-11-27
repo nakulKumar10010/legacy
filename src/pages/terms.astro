@@ -1,0 +1,61 @@
+---
+// src/pages/terms.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title={`Terms and Conditions – ${siteConfig.brandName}`}
+  description={`Terms of service and use for ${siteConfig.brandName}.`}
+>
+  <div class="bg-brand-dark text-ivory py-10 md:py-14">
+    <div class="container text-center max-w-2xl">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms & Conditions' }]} />
+      <h1 class="font-serif font-bold text-3xl md:text-4xl text-ivory mt-2">Terms and Conditions</h1>
+    </div>
+  </div>
+
+  <section class="section bg-ivory">
+    <div class="container max-w-3xl">
+      <div class="bg-white p-8 md:p-10 rounded-sm shadow-card border border-ivory-300 space-y-6 text-sm text-charcoal-700 leading-relaxed">
+        <p class="text-xs text-charcoal-400">Last Updated: November 2024</p>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">1. Website Purpose & Nature of Orders</h2>
+          <p>
+            This website serves as an interactive product showcase and order enquiry catalog for {siteConfig.brandName}. Submitting an enquiry via the website or opening WhatsApp does not constitute a legally binding transaction until our team personally confirms product availability, final pricing, and payment instructions.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">2. Pricing & Demonstration Content</h2>
+          <p>
+            All listed prices are displayed in Indian Rupees (INR). While we strive for accuracy, demonstration items and inventory values will be verified and confirmed during direct correspondence prior to sale.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">3. Product Representation & Colours</h2>
+          <p>
+            We take care to present our ethnic clothing with faithful color accuracy. However, slight variations in shade may occur due to photography lighting, natural dye lots, and different digital display screens.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">4. Intellectual Property</h2>
+          <p>
+            All website design components, branding assets, descriptions, and imagery are protected under applicable intellectual property laws.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">5. Governing Law</h2>
+          <p>
+            Any disputes arising in connection with sales or services shall be subject to the exclusive jurisdiction of the competent courts in {siteConfig.address.city}, {siteConfig.address.state}, India.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

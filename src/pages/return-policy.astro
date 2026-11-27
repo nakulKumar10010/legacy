@@ -1,0 +1,64 @@
+---
+// src/pages/return-policy.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  title={`Return & Exchange Policy – ${siteConfig.brandName}`}
+  description={`Return, replacement, and exchange terms for ${siteConfig.brandName}.`}
+>
+  <div class="bg-brand-dark text-ivory py-10 md:py-14">
+    <div class="container text-center max-w-2xl">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Return Policy' }]} />
+      <h1 class="font-serif font-bold text-3xl md:text-4xl text-ivory mt-2">Return & Exchange Policy</h1>
+    </div>
+  </div>
+
+  <section class="section bg-ivory">
+    <div class="container max-w-3xl">
+      <div class="bg-white p-8 md:p-10 rounded-sm shadow-card border border-ivory-300 space-y-6 text-sm text-charcoal-700 leading-relaxed">
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">1. Authentic Handcrafted Products</h2>
+          <p>
+            Our traditional garments feature hand-block printing, tie-and-dye (Bandhani), and natural dyes. Slight irregularities in block alignment, tiny dye smudges, or natural variations in colour are characteristic hallmarks of handmade craftsmanship and are not considered manufacturing defects.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">2. Eligibility for Return or Exchange</h2>
+          <p>
+            We accept returns or exchanges in the following circumstances:
+          </p>
+          <ul class="list-disc pl-5 mt-2 space-y-1 text-xs text-charcoal-600">
+            <li>Product received has a significant physical tear or severe damage.</li>
+            <li>Incorrect item or incorrect design dispatched.</li>
+            <li>Major missing component (e.g., missing dupatta in a 3-piece set).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">3. Timeline & Unboxing Video</h2>
+          <p>
+            To initiate an exchange, please notify us via WhatsApp within <strong>48 hours of package delivery</strong>. We strongly recommend recording a continuous 360° unboxing video without cuts when opening the parcel to swiftly resolve any transit claims.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">4. Condition of Returned Items</h2>
+          <p>
+            Returned garments must be unwashed, unworn, and folded in original packaging with any attached tags intact. Custom-stitched blouses or customised lehenga alterations cannot be returned.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-serif font-bold text-lg text-brand mb-2">5. Exchange Process</h2>
+          <p>
+            Once the returned parcel is received and inspected, we will dispatch a replacement or agree upon an alternative traditional design with you via WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,175 @@
+---
+// src/pages/wishlist.astro – Wishlist page
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { products } from '../data/products';
+import { siteConfig } from '../data/siteConfig';
+
+const productsLookup = products.reduce((acc, p) => {
+  acc[p.id] = {
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    price: p.price,
+    originalPrice: p.originalPrice,
+    thumbnail: p.thumbnail,
+    fabric: p.fabric,
+    stock: p.stock
+  };
+  return acc;
+}, {} as Record<string, any>);
+---
+
+<BaseLayout
+  title={`My Wishlist – ${siteConfig.brandName}`}
+  description="Saved favourite traditional Indian ethnic wear items."
+>
+  <div class="bg-ivory-100 border-b border-ivory-300 py-6">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Wishlist' }]} />
+      <h1 class="font-serif font-semibold text-3xl text-charcoal-700 mt-2">Saved Items (Wishlist)</h1>
+    </div>
+  </div>
+
+  <section class="section bg-ivory min-h-[60vh]">
+    <div class="container">
+      <!-- Loading State -->
+      <div id="wl-loading" class="py-16 text-center">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
+        <p class="text-sm text-charcoal-500 mt-3">Loading your wishlist...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="wl-empty" class="hidden py-16 text-center max-w-md mx-auto">
+        <div class="text-6xl mb-4">🤍</div>
+        <h2 class="font-serif text-2xl text-charcoal-700 mb-2">Your Wishlist is Empty</h2>
+        <p class="text-sm text-charcoal-500 mb-6">Explore our curated collections and save your favourite garments for later.</p>
+        <a href="/shop" class="btn-primary px-8 py-3.5">Discover Garments</a>
+      </div>
+
+      <!-- Grid -->
+      <div id="wl-content" class="hidden">
+        <div class="flex justify-between items-center mb-6">
+          <p class="text-sm text-charcoal-600">You have <span id="wl-count" class="font-semibold text-brand">0</span> saved items</p>
+          <button id="wl-clear-btn" class="text-xs text-red-700 hover:underline">Clear Wishlist</button>
+        </div>
+        <div id="wl-grid" class="product-grid">
+          <!-- Populated client-side -->
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ productsLookup }}>
+  const WL_KEY = 'vastravilas_wishlist';
+  const CART_KEY = 'vastravilas_cart';
+
+  function getLocalWishlist() {
+    try {
+      return JSON.parse(localStorage.getItem(WL_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLocalWishlist(items) {
+    localStorage.setItem(WL_KEY, JSON.stringify(items));
+    window.dispatchEvent(new CustomEvent('wishlist-updated', { detail: { items } }));
+    renderWishlist();
+  }
+
+  function renderWishlist() {
+    const loading = document.getElementById('wl-loading');
+    const empty = document.getElementById('wl-empty');
+    const content = document.getElementById('wl-content');
+    const grid = document.getElementById('wl-grid');
+    const countEl = document.getElementById('wl-count');
+
+    loading.classList.add('hidden');
+    const list = getLocalWishlist();
+
+    if (list.length === 0) {
+      empty.classList.remove('hidden');
+      content.classList.add('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    content.classList.remove('hidden');
+    countEl.textContent = String(list.length);
+    grid.innerHTML = '';
+
+    list.forEach(item => {
+      const p = productsLookup[item.productId];
+      if (!p) return;
+
+      const card = document.createElement('div');
+      card.className = 'card card-hover flex flex-col bg-white overflow-hidden rounded-sm';
+      card.innerHTML = `
+        <div class="relative aspect-product bg-ivory-200">
+          <a href="/products/${p.slug}">
+            <img src="${p.thumbnail}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='/images/placeholder-product.jpg'" />
+          </a>
+          <button class="absolute top-2 right-2 btn-icon bg-white text-red-600 hover:bg-red-50 p-1.5 rounded-full shadow" data-wl-remove="${p.id}" title="Remove from wishlist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <p class="text-xs text-charcoal-400 uppercase tracking-wider mb-1">${p.fabric}</p>
+          <a href="/products/${p.slug}" class="font-serif font-medium text-charcoal-700 hover:text-brand line-clamp-1 mb-2">${p.name}</a>
+          <div class="flex items-baseline mb-4">
+            <span class="font-serif font-bold text-brand text-lg">₹${p.price.toLocaleString('en-IN')}</span>
+          </div>
+          <div class="mt-auto flex flex-col gap-2">
+            <button class="btn-primary text-xs py-2 w-full" data-wl-move-cart="${p.id}">
+              Move to Cart
+            </button>
+            <a href="/products/${p.slug}" class="btn-secondary text-xs py-1.5 w-full text-center">
+              View Product
+            </a>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Bind remove buttons
+    grid.querySelectorAll('[data-wl-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.wlRemove;
+        const list = getLocalWishlist().filter(i => i.productId !== id);
+        saveLocalWishlist(list);
+      });
+    });
+
+    // Bind move to cart buttons
+    grid.querySelectorAll('[data-wl-move-cart]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.wlMoveCart;
+        // add to cart
+        const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        const existing = cart.find(i => i.productId === id);
+        if (existing) { existing.quantity++; }
+        else { cart.push({ productId: id, quantity: 1 }); }
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        window.dispatchEvent(new CustomEvent('cart-updated', { detail: { items: cart } }));
+
+        // remove from wishlist
+        const list = getLocalWishlist().filter(i => i.productId !== id);
+        saveLocalWishlist(list);
+
+        btn.textContent = '✓ Moved!';
+        setTimeout(() => renderWishlist(), 500);
+      });
+    });
+  }
+
+  document.getElementById('wl-clear-btn')?.addEventListener('click', () => {
+    if (confirm('Clear your entire wishlist?')) {
+      saveLocalWishlist([]);
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', renderWishlist);
+</script>

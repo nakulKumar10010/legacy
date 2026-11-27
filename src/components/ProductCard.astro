@@ -1,0 +1,211 @@
+---
+// ProductCard.astro – Reusable product card component
+import type { Product } from '../types/product';
+import { getDiscountPercentage } from '../data/products';
+
+interface Props {
+  product: Product;
+  showBadges?: boolean;
+  eager?: boolean;
+}
+
+const { product, showBadges = true, eager = false } = Astro.props;
+const discount = getDiscountPercentage(product.price, product.originalPrice);
+const inStock = product.stock > 0;
+---
+
+<article
+  class="card card-hover group relative flex flex-col bg-white overflow-hidden rounded-sm"
+  itemscope
+  itemtype="https://schema.org/Product"
+>
+  <!-- Image Container -->
+  <a
+    href={`/products/${product.slug}`}
+    class="block relative overflow-hidden aspect-product bg-ivory-200"
+    aria-label={`View ${product.name}`}
+    tabindex="0"
+  >
+    <img
+      src={product.thumbnail}
+      alt={`${product.name} – ${product.colors[0]} ${product.fabric}`}
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      width="400"
+      height="533"
+      itemprop="image"
+      onerror="this.src='/images/placeholder-product.jpg'; this.onerror=null;"
+    />
+
+    <!-- Out of stock overlay -->
+    {!inStock && (
+      <div class="absolute inset-0 bg-white/60 flex items-center justify-center backdrop-blur-[1px]">
+        <span class="badge-outofstock text-sm px-4 py-1.5 shadow-sm">Out of Stock</span>
+      </div>
+    )}
+
+    <!-- Hover overlay with quick actions -->
+    <div class="absolute inset-0 bg-brand/0 group-hover:bg-brand/5 transition-all duration-300 flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100">
+      {inStock && (
+        <button
+          class="btn-primary text-xs px-5 py-2 shadow-md translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+          data-add-to-cart={product.id}
+          data-product-name={product.name}
+          data-product-price={product.price}
+          aria-label={`Add ${product.name} to cart`}
+        >
+          Add to Cart
+        </button>
+      )}
+    </div>
+  </a>
+
+  <!-- Badges -->
+  {showBadges && (
+    <div class="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+      {product.isNew && <span class="badge-new">New</span>}
+      {product.isBestseller && <span class="badge-popular">Bestseller</span>}
+      {discount > 0 && <span class="badge-sale">{discount}% Off</span>}
+    </div>
+  )}
+
+  <!-- Wishlist Button -->
+  <button
+    class="absolute top-3 right-3 btn-icon bg-white/90 hover:bg-white text-charcoal-500 hover:text-brand shadow-sm z-10"
+    data-wishlist-toggle={product.id}
+    aria-label={`Add ${product.name} to wishlist`}
+    aria-pressed="false"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wishlist-icon-empty"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="wishlist-icon-filled hidden text-brand"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+  </button>
+
+  <!-- Product Info -->
+  <div class="p-4 flex flex-col flex-1">
+    <p class="text-xs font-medium text-charcoal-500 uppercase tracking-wider mb-1">
+      {product.fabric}
+    </p>
+    <a
+      href={`/products/${product.slug}`}
+      class="font-serif font-medium text-charcoal-700 hover:text-brand transition-colors leading-snug mb-2 line-clamp-2"
+      itemprop="name"
+    >
+      {product.name}
+    </a>
+
+    <!-- Colors -->
+    <div class="flex gap-1.5 mb-3" aria-label="Available colours">
+      {product.variations?.slice(0, 4).map((v) => (
+        <span
+          class="w-4 h-4 rounded-full border border-gray-200 shadow-sm flex-shrink-0"
+          style={`background-color: ${v.color || '#888'}`}
+          title={v.colorName || v.label}
+          role="img"
+          aria-label={v.colorName || v.label}
+        />
+      ))}
+      {(product.variations?.length ?? 0) > 4 && (
+        <span class="text-xs text-charcoal-500 self-center">+{(product.variations?.length ?? 0) - 4}</span>
+      )}
+    </div>
+
+    <!-- Price -->
+    <div class="flex items-baseline mt-auto" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+      <meta itemprop="priceCurrency" content="INR" />
+      <span class="price-current" itemprop="price" content={String(product.price)}>
+        ₹{product.price.toLocaleString('en-IN')}
+      </span>
+      {product.originalPrice && product.originalPrice > product.price && (
+        <>
+          <span class="price-original">₹{product.originalPrice.toLocaleString('en-IN')}</span>
+          <span class="price-discount">{discount}% off</span>
+        </>
+      )}
+      <meta itemprop="availability" content={inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'} />
+    </div>
+
+    <!-- View Details -->
+    <a
+      href={`/products/${product.slug}`}
+      class="mt-3 btn-secondary text-xs py-2 px-4 text-center block"
+      aria-label={`View details for ${product.name}`}
+    >
+      View Details
+    </a>
+  </div>
+</article>
+
+<script>
+  // Wishlist state
+  function initWishlistButtons() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-wishlist-toggle]');
+    buttons.forEach(btn => {
+      const productId = btn.dataset.wishlistToggle!;
+      const wishlist: Array<{ productId: string }> = JSON.parse(localStorage.getItem('vastravilas_wishlist') || '[]');
+      const isWishlisted = wishlist.some(i => i.productId === productId);
+      updateWishlistIcon(btn, isWishlisted);
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const list: Array<{ productId: string; addedAt: string }> = JSON.parse(localStorage.getItem('vastravilas_wishlist') || '[]');
+        const idx = list.findIndex(i => i.productId === productId);
+        let inWishlist: boolean;
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          inWishlist = false;
+        } else {
+          list.push({ productId, addedAt: new Date().toISOString() });
+          inWishlist = true;
+        }
+        localStorage.setItem('vastravilas_wishlist', JSON.stringify(list));
+        window.dispatchEvent(new CustomEvent('wishlist-updated', { detail: { items: list } }));
+        updateWishlistIcon(btn, inWishlist);
+        btn.setAttribute('aria-pressed', String(inWishlist));
+      });
+    });
+  }
+
+  function updateWishlistIcon(btn: HTMLButtonElement, isWishlisted: boolean) {
+    const empty = btn.querySelector('.wishlist-icon-empty');
+    const filled = btn.querySelector('.wishlist-icon-filled');
+    empty?.classList.toggle('hidden', isWishlisted);
+    filled?.classList.toggle('hidden', !isWishlisted);
+  }
+
+  // Add to cart (quick add)
+  function initQuickAdd() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-add-to-cart]');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const productId = btn.dataset.addToCart!;
+        const cart: Array<{ productId: string; quantity: number; variationId?: string }> = JSON.parse(localStorage.getItem('vastravilas_cart') || '[]');
+        const existing = cart.find(i => i.productId === productId && !i.variationId);
+        if (existing) {
+          existing.quantity++;
+        } else {
+          cart.push({ productId, quantity: 1 });
+        }
+        localStorage.setItem('vastravilas_cart', JSON.stringify(cart));
+        window.dispatchEvent(new CustomEvent('cart-updated', { detail: { items: cart } }));
+
+        // Visual feedback
+        const originalText = btn.textContent || 'Add to Cart';
+        btn.textContent = '✓ Added!';
+        btn.classList.add('bg-green-600');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('bg-green-600');
+        }, 1500);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initWishlistButtons();
+    initQuickAdd();
+  });
+</script>
