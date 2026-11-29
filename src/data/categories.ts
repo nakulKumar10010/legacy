@@ -28,8 +28,8 @@ export const categories: CategoryInfo[] = [
     shortDescription: 'Traditional yellow-toned sarees worn during auspicious Rajasthani ceremonies.',
     description:
       'The Piliya Saree is a beloved traditional garment from Rajasthan, characterised by its vibrant yellow hues and intricate hand-block prints. Worn during weddings, Haldi ceremonies, and festivals, this saree carries deep cultural significance. Each piece is crafted with attention to traditional dyeing and printing techniques passed down through generations.',
-    image: '/images/collections/piliya-saree-collection.jpg',
-    heroImage: '/images/banners/piliya-saree-hero.jpg',
+    image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=80',
     color: '#D4A017',
     pageUrl: '/categories/piliya-saree',
     metaTitle: 'Rajasthani Piliya Saree Collection – Vastra Vilas',
@@ -50,8 +50,8 @@ export const categories: CategoryInfo[] = [
     shortDescription: 'Traditional Haryanvi drape worn by women during regional festivals and ceremonies.',
     description:
       'The Lugadi is an iconic traditional garment from Haryana, representing the vibrant folk culture of the region. Known for its bold colours, mirror-work embellishments, and distinctive draping style, the Lugadi is worn with great pride during festivals like Teej, Gangaur, and harvest celebrations. Our collection presents authentic pieces that honour this rich textile tradition.',
-    image: '/images/collections/haryanvi-lugadi-collection.jpg',
-    heroImage: '/images/banners/haryanvi-lugadi-hero.jpg',
+    image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1600&q=80',
     color: '#8B1A1A',
     pageUrl: '/categories/haryanvi-lugadi',
     metaTitle: 'Haryanvi Lugadi Collection – Vastra Vilas',
@@ -72,8 +72,8 @@ export const categories: CategoryInfo[] = [
     shortDescription: 'Exquisite lehengas combining heritage craftsmanship with elegant contemporary silhouettes.',
     description:
       'Our Traditional Lehenga collection brings together the finest fabrics and embellishment techniques from across Rajasthan. Each lehenga is designed to celebrate the grandeur of Indian occasions—from weddings and sangeet ceremonies to Navratri and regional festivals. With rich embroidery, vibrant colours, and graceful silhouettes, these pieces embody the essence of Indian feminine elegance.',
-    image: '/images/collections/lehenga-collection.jpg',
-    heroImage: '/images/banners/lehenga-hero.jpg',
+    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1600&q=80',
     color: '#7B2D8B',
     pageUrl: '/categories/lehenga',
     metaTitle: 'Traditional Lehenga Collection – Vastra Vilas',
@@ -94,8 +94,8 @@ export const categories: CategoryInfo[] = [
     shortDescription: 'Timeless sarees representing the regal textile traditions of Rajasthan.',
     description:
       'Rajasthani Sarees are renowned worldwide for their exceptional craftsmanship, vivid colours, and intricate designs. From the delicate Kota Doria weaves to bold Bandhani prints and Bagru block prints, each saree tells the story of Rajasthan\'s rich artistic heritage. Our curated collection brings the finest of these traditions to you, perfect for every occasion from casual elegance to grand celebrations.',
-    image: '/images/collections/rajasthani-saree-collection.jpg',
-    heroImage: '/images/banners/rajasthani-saree-hero.jpg',
+    image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1600&q=80',
     color: '#C0392B',
     pageUrl: '/categories/rajasthani-saree',
     metaTitle: 'Rajasthani Saree Collection – Vastra Vilas',

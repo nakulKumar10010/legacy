@@ -1,5 +1,7 @@
 ---
 // CategoryCard.astro – Collection category card
+import { url } from '../lib/assets';
+
 interface Props {
   id: string;
   name: string;
@@ -12,7 +14,7 @@ const { id, name, shortDescription, image, href, color = '#6B1A1A' } = Astro.pro
 ---
 
 <a
-  href={href}
+  href={url(href)}
   class="group relative block overflow-hidden rounded-sm shadow-card hover:shadow-hover transition-all duration-500 bg-ivory-200"
   aria-label={`Browse ${name} collection`}
 >
@@ -26,7 +28,7 @@ const { id, name, shortDescription, image, href, color = '#6B1A1A' } = Astro.pro
       decoding="async"
       width="400"
       height="500"
-      onerror="this.src='/images/placeholder-collection.jpg'; this.onerror=null;"
+      onerror="this.src='https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80'; this.onerror=null;"
     />
   </div>
 

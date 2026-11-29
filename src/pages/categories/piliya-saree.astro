@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCategoryById } from '../../data/categories';
 import { getProductsByCategory } from '../../data/products';
 import { siteConfig } from '../../data/siteConfig';
+import { url } from '../../lib/assets';
 
 const category = getCategoryById('piliya-saree')!;
 const categoryProducts = getProductsByCategory('piliya-saree');
@@ -52,7 +53,7 @@ const categoryProducts = getProductsByCategory('piliya-saree');
           <p class="text-sm text-charcoal-500 mt-1">{categoryProducts.length} authentic styles available</p>
         </div>
         <div class="mt-4 sm:mt-0">
-          <a href="/shop" class="text-sm font-medium text-brand hover:underline flex items-center gap-1">
+          <a href={url('/shop')} class="text-sm font-medium text-brand hover:underline flex items-center gap-1">
             View All Categories &rarr;
           </a>
         </div>

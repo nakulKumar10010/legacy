@@ -1,6 +1,7 @@
 ---
 // Footer.astro
 import { siteConfig } from '../data/siteConfig';
+import { url } from '../lib/assets';
 ---
 
 <footer class="bg-charcoal-700 text-ivory" role="contentinfo">
@@ -12,7 +13,7 @@ import { siteConfig } from '../data/siteConfig';
 
       <!-- Brand Column -->
       <div class="lg:col-span-1">
-        <a href="/" class="inline-flex items-center gap-3 mb-5" aria-label={siteConfig.brandName}>
+        <a href={url('/')} class="inline-flex items-center gap-3 mb-5" aria-label={siteConfig.brandName}>
           <div class="w-10 h-10 bg-brand rounded-full flex items-center justify-center font-serif font-bold text-lg">V</div>
           <span class="font-serif font-semibold text-xl text-ivory">{siteConfig.brandName}</span>
         </a>
@@ -48,11 +49,11 @@ import { siteConfig } from '../data/siteConfig';
         <h3 class="font-serif font-semibold text-base text-ivory mb-5">Collections</h3>
         <ul class="space-y-2.5" role="list">
           {[
-            { label: 'Rajasthani Piliya Saree', href: '/categories/piliya-saree' },
-            { label: 'Haryanvi Lugadi', href: '/categories/haryanvi-lugadi' },
-            { label: 'Traditional Lehengas', href: '/categories/lehenga' },
-            { label: 'Rajasthani Sarees', href: '/categories/rajasthani-saree' },
-            { label: 'Shop All Products', href: '/shop' },
+            { label: 'Rajasthani Piliya Saree', href: url('/categories/piliya-saree') },
+            { label: 'Haryanvi Lugadi', href: url('/categories/haryanvi-lugadi') },
+            { label: 'Traditional Lehengas', href: url('/categories/lehenga') },
+            { label: 'Rajasthani Sarees', href: url('/categories/rajasthani-saree') },
+            { label: 'Shop All Products', href: url('/shop') },
           ].map(link => (
             <li>
               <a href={link.href} class="text-sm text-ivory/70 hover:text-accent transition-colors duration-200">
@@ -68,13 +69,13 @@ import { siteConfig } from '../data/siteConfig';
         <h3 class="font-serif font-semibold text-base text-ivory mb-5">Help & Info</h3>
         <ul class="space-y-2.5" role="list">
           {[
-            { label: 'About Us', href: '/about' },
-            { label: 'Contact Us', href: '/contact' },
-            { label: 'FAQ', href: '/faq' },
-            { label: 'Shipping Policy', href: '/shipping-policy' },
-            { label: 'Return & Exchange', href: '/return-policy' },
-            { label: 'Privacy Policy', href: '/privacy' },
-            { label: 'Terms & Conditions', href: '/terms' },
+            { label: 'About Us', href: url('/about') },
+            { label: 'Contact Us', href: url('/contact') },
+            { label: 'FAQ', href: url('/faq') },
+            { label: 'Shipping Policy', href: url('/shipping-policy') },
+            { label: 'Return & Exchange', href: url('/return-policy') },
+            { label: 'Privacy Policy', href: url('/privacy') },
+            { label: 'Terms & Conditions', href: url('/terms') },
           ].map(link => (
             <li>
               <a href={link.href} class="text-sm text-ivory/70 hover:text-accent transition-colors duration-200">

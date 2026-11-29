@@ -1,21 +1,23 @@
 ---
 // Header.astro – Full navigation header with responsive mobile menu
 import { siteConfig } from '../data/siteConfig';
+import { url } from '../lib/assets';
 const pathname = Astro.url.pathname;
 
 const navLinks = [
-  { label: 'Home',          href: '/' },
-  { label: 'Shop All',      href: '/shop' },
-  { label: 'Piliya Saree',  href: '/categories/piliya-saree' },
-  { label: 'Lugadi',        href: '/categories/haryanvi-lugadi' },
-  { label: 'Lehengas',      href: '/categories/lehenga' },
-  { label: 'Raj. Sarees',   href: '/categories/rajasthani-saree' },
-  { label: 'About',         href: '/about' },
-  { label: 'Contact',       href: '/contact' },
+  { label: 'Home',          href: url('/') },
+  { label: 'Shop All',      href: url('/shop') },
+  { label: 'Piliya Saree',  href: url('/categories/piliya-saree') },
+  { label: 'Lugadi',        href: url('/categories/haryanvi-lugadi') },
+  { label: 'Lehengas',      href: url('/categories/lehenga') },
+  { label: 'Raj. Sarees',   href: url('/categories/rajasthani-saree') },
+  { label: 'About',         href: url('/about') },
+  { label: 'Contact',       href: url('/contact') },
 ];
 
 function isActive(href: string) {
-  if (href === '/') return pathname === '/';
+  const homeUrl = url('/');
+  if (href === homeUrl) return pathname === homeUrl || pathname === `${homeUrl}/`;
   return pathname.startsWith(href);
 }
 ---
@@ -25,7 +27,7 @@ function isActive(href: string) {
     <div class="flex items-center justify-between h-16 md:h-18">
 
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-3 group flex-shrink-0" aria-label={siteConfig.brandName + ' – Home'}>
+      <a href={url('/')} class="flex items-center gap-3 group flex-shrink-0" aria-label={siteConfig.brandName + ' – Home'}>
         <div class="w-10 h-10 bg-brand rounded-full flex items-center justify-center text-ivory font-serif font-bold text-lg shadow-sm group-hover:bg-brand-light transition-colors">
           V
         </div>
@@ -57,18 +59,18 @@ function isActive(href: string) {
       <!-- Right Actions -->
       <div class="flex items-center gap-1 md:gap-2">
         <!-- Search -->
-        <a href="/shop?search=" class="btn-icon text-charcoal-700 hover:text-brand hover:bg-ivory-200" aria-label="Search products">
+        <a href={url('/shop?search=')} class="btn-icon text-charcoal-700 hover:text-brand hover:bg-ivory-200" aria-label="Search products">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         </a>
 
         <!-- Wishlist -->
-        <a href="/wishlist" class="btn-icon text-charcoal-700 hover:text-brand hover:bg-ivory-200 relative" aria-label="Wishlist">
+        <a href={url('/wishlist')} class="btn-icon text-charcoal-700 hover:text-brand hover:bg-ivory-200 relative" aria-label="Wishlist">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span data-wishlist-count class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-brand text-ivory text-[9px] font-bold rounded-full items-center justify-center" aria-live="polite">0</span>
         </a>
 
         <!-- Cart -->
-        <a href="/cart" class="btn-icon text-charcoal-700 hover:text-brand hover:bg-ivory-200 relative" aria-label="Shopping cart">
+        <a href={url('/cart')} class="btn-icon text-charcoal-700 hover:text-brand hover:bg-ivory-200 relative" aria-label="Shopping cart">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span data-cart-count class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-brand text-ivory text-[9px] font-bold rounded-full items-center justify-center" aria-live="polite">0</span>
         </a>
